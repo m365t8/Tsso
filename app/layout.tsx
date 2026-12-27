@@ -14,8 +14,16 @@ const nunito = Nunito({
   weight: ["500", "600", "700", "800", "900"],
 });
 
+const siteUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ??
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : process.env.VERCEL_URL
+      ? `https://${process.env.VERCEL_URL}`
+      : "http://localhost:3000");
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
+  metadataBase: new URL(siteUrl),
   title: "Tsso — 3D Island Life",
   description:
     "Tsso is a cute 3D multiplayer island game: create an account, customize your avatar, pick or build a home, work jobs, buy vehicles and explore a huge island with friends.",
