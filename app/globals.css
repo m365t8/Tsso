@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3fbff;
+  --foreground: #12313f;
+  --card: #ffffff;
+  --primary: #1f9d8f;
+  --primary-deep: #0d6f6b;
+  --accent: #ff8a3d;
+  --sky: #bfe7ff;
+  --muted: #5f8798;
+  --line: #d7ecf5;
+  --danger: #e5533d;
+  --leaf: #5fbf4a;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-accent: var(--accent);
+  --color-sky: var(--sky);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-danger: var(--danger);
+  --color-leaf: var(--leaf);
+  --font-sans: var(--font-nunito), "Noto Sans KR", "Noto Sans CJK", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --font-display: var(--font-baloo), var(--font-nunito), "Noto Sans KR", "Apple SD Gothic Neo", system-ui, sans-serif;
+  --radius-xl2: 1.25rem;
+}
+
+html,
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+}
+
+body {
+  overscroll-behavior: none;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.game-canvas canvas {
+  touch-action: none;
+  display: block;
+}
+
+/* chunky, toy-like UI surfaces */
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 9999px;
+  padding: 0.3rem 0.75rem;
+  font-weight: 800;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
+.ui-shadow {
+  box-shadow: 0 10px 30px -12px rgba(18, 49, 63, 0.35), 0 2px 0 0 rgba(18, 49, 63, 0.08);
+}
+
+.btn-3d {
+  box-shadow: 0 4px 0 0 rgba(18, 49, 63, 0.18);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+.btn-3d:active:not(:disabled) {
+  transform: translateY(3px);
+  box-shadow: 0 1px 0 0 rgba(18, 49, 63, 0.18);
+}
+.btn-3d:disabled {
+  opacity: 0.5;
+  filter: grayscale(0.4);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.animate-floaty {
+  animation: floaty 3.2s ease-in-out infinite;
+}
+
+@keyframes pop-in {
+  from {
+    transform: translateY(12px) scale(0.97);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+.animate-pop {
+  animation: pop-in 0.22s ease-out both;
+}
+
+@keyframes shimmer {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: -200% 0;
+  }
+}
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  background-size: 200% 100%;
+  animation: shimmer 1.4s linear infinite;
+}
+
+@keyframes rise-fade {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-46px);
+    opacity: 0;
+  }
+}
+.animate-rise {
+  animation: rise-fade 1.4s ease-out forwards;
+}
